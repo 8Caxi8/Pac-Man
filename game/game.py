@@ -166,7 +166,7 @@ class Game:
                    (self._w - 1, self._h - 1)]
         self._homes = [self._nearest_open(c) for c in corners]
         self._ghosts = [
-            Ghost(strategy, home, self._map)
+            Ghost(strategy, home, self._map, self._level + 1)
             for strategy, home in zip(_STRATEGIES, self._homes)
         ]
 
@@ -216,7 +216,6 @@ class Game:
             self._time_left -= 1
             if self._time_left <= 0:
                 self._lose_life(events)   # frozen: timeout costs a life
-                self._time_left = self._max_time
 
     def _move_player(self, events: list[GameEvent]) -> None:
         """Apply the buffered turn, then step (twice with speed cheat)."""
@@ -319,6 +318,8 @@ class Game:
         self._requested = None
         self._protect_ticks = _SPAWN_PROTECT_TICKS
         self._frightened_ticks = 0
+        self._time_left = self._max_time
+        self._tick_in_second = 0
         self._spawn_ghosts()                         # reset ghosts to corners
 
     def _check_win(self, events: list[GameEvent]) -> None:

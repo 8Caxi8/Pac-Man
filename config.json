@@ -3,7 +3,7 @@
     "lives": 3,
 
     # Percent of corridor cells that carry a pacgum (0-100)
-    "pacgum": 60,
+    "pacgum": 30,
 
     # Scoring
     "points_per_pacgum": 10,
@@ -14,22 +14,22 @@
     "seed": 42,
 
     # Seconds allowed per level before a life is lost
-    "level_max_time": 90,
+    "level_max_time": 180,
 
     # Where the top-10 highscores are stored
     "highscore_filename": "highscores.json",
 
     # Per-level maze sizes (at least 10 levels), growing as you progress
     "levels": [
+        {"width": 10, "height": 10},
+        {"width": 12, "height": 12},
+        {"width": 12, "height": 12},
+        {"width": 13, "height": 13},
+        {"width": 15, "height": 15},
+        {"width": 16, "height": 16},
+        {"width": 16, "height": 16},
         {"width": 19, "height": 19},
-        {"width": 21, "height": 21},
-        {"width": 21, "height": 21},
-        {"width": 23, "height": 23},
-        {"width": 25, "height": 23},
-        {"width": 25, "height": 25},
-        {"width": 27, "height": 25},
-        {"width": 27, "height": 27},
-        {"width": 29, "height": 27},
-        {"width": 31, "height": 29}
+        {"width": 22, "height": 22},
+        {"width": 26, "height": 26}
     ]
 }

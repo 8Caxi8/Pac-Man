@@ -40,7 +40,7 @@ _EVENT_POINTS: dict[GameEvent, tuple[str, int]] = {
     GameEvent.GHOST_EATEN: ("points_per_ghost", 200),
 }
 
-TICK_MS = 180
+TICK_MS = 200
 READY_MS = 1000
 START_MS = 2200                    # first READY holds under the start jingle
 DEATH_MS = 1500                    # board freezes under the death spiral
